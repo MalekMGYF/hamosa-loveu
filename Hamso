@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Hamooosa ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family: Arial;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.box{
+background: rgba(0,0,0,0.25);
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+}
+
+.heart{
+font-size:70px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:white;
+color:#ff4b6e;
+}
+
+#text{
+margin-top:20px;
+font-size:20px;
+min-height:60px;
+}
+
+.final{
+font-size:28px;
+margin-top:20px;
+display:none;
+}
+
+#question{
+display:none;
+margin-top:20px;
+}
+
+.floating{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="heart">❤️</div>
+
+<h2>To My Hamooosa ❤️</h2>
+
+<div id="text">
+اضغطي الزرار يا هموسه
+</div>
+
+<button onclick="next()" id="mainBtn">اضغطي هنا</button>
+
+<div id="question">
+
+<p style="font-size:22px;">
+هتفضلي معايا دايماً؟ ❤️
+</p>
+
+<button onclick="yes()">آه</button>
+
+<button onclick="yes()">طبعاً آه</button>
+
+</div>
+
+<div class="final" id="final">
+خلاص كده بقيتي بتاعتي رسمياً للأبد ❤️
+</div>
+
+</div>
+
+<script>
+
+let messages=[
+
+"Happy Valentine يا هموسه ❤️",
+
+"بحبك ومش قادر أوصف أنا قد إيه مبسوط إنك في حياتي",
+
+"أنا اتبسطت أوي لما قولتيلي كده",
+
+"وأول مرة أحس إن فيه حد مهتم بيا بجد",
+
+"وجودك فرق معايا في حاجات كتير",
+
+"بقيتي سبب إني أبتسم بدون سبب",
+
+"دي أول سنة لينا",
+
+"وإن شاء الله مش هتكون الأخيرة",
+
+"نفسي تبقي ليا لما نكبر",
+
+"ونحقق كل حاجة مع بعض",
+
+"وأفضل جنبك دايماً",
+
+"وأفضل أحبك كل يوم أكتر من اللي قبله",
+
+"إنتي أجمل حاجة حصلتلي ❤️"
+
+];
+
+let i=0;
+
+function next(){
+
+if(i<messages.length){
+
+typeWriter(messages[i]);
+i++;
+
+}
+else{
+
+document.getElementById("mainBtn").style.display="none";
+document.getElementById("question").style.display="block";
+
+}
+
+}
+
+function yes(){
+
+document.getElementById("question").style.display="none";
+document.getElementById("final").style.display="block";
+startHearts();
+
+}
+
+function typeWriter(text){
+
+let j=0;
+let speed=40;
+let box=document.getElementById("text");
+
+box.innerHTML="";
+
+let timer=setInterval(()=>{
+
+if(j<text.length){
+
+box.innerHTML+=text.charAt(j);
+j++;
+
+}
+else{
+
+clearInterval(timer);
+
+}
+
+},speed);
+
+}
+
+function startHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.className="floating";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
